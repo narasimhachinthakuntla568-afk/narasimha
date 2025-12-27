@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<link rel="stylesheet" href="style.css"
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Bikes Showcase</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #111, #333);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px;
+            background: #111;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            color: #f44336;
+            letter-spacing: 2px;
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            height: 400px;
+            overflow: hidden;
+            margin: 20px auto;
+            border-radius: 15px;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .carousel img.active {
+            opacity: 1;
+        }
+
+        /* Bike container */
+        .bike-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 40px;
+        }
+
+        .bike-card {
+            background: #222;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .bike-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .bike-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .bike-card h3 {
+            text-align: center;
+            margin: 10px 0;
+            color: #f44336;
+        }
+
+        .bike-card button {
+            display: block;
+            margin: 10px auto 20px;
+            padding: 10px 20px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bike-card button:hover {
+            background: #e91e63;
+        }
+
+        /* Details Section */
+        .details-container {
+            display: none;
+            padding: 30px;
+            background: #181818;
+            border-top: 2px solid #f44336;
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .details-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .details-container img {
+            width: 300px;
+            border-radius: 15px;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .details-container img:hover {
+            transform: scale(1.1);
+        }
+
+        .details-container a {
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Booking Section */
+        .booking {
+            background: #111;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .booking input,
+        .booking button {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            width: 250px;
+        }
+
+        .booking button {
+            background: #f44336;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .booking button:hover {
+            background: #e91e63;
+        }
+
+        footer {
+            background: #000;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #888;
+        }
+
+        @media (max-width: 600px) {
+            .details-container img {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#Bikes">Featured Bikes</a></li>
+            <li><a href="#Booking">booking</a></li>
+
+        </ul>
+        <form class="search-bar" onsubmit="return false;">
+            <input type="text" placeholder="Search superbikes..." id="searchInput">
+            <button type="submit">🔍</button>
+        </form>
+    </nav>
+
+
+
+
+
+    <header>
+        <h1>🏍️ Super Bikes Showcase</h1>
+    </header>
+
+    <!-- Carousel -->
+    <div class="carousel">
+        <img src="https://img.autocarindia.com/Galleries/20251010025504_01.jpg" class="active" alt="Superbike 1">
+        <img src="https://imgd.aeplcdn.com/642x361/n/cw/ec/137097/bmw-s-1000-rr-head-light4.jpeg?" alt="Superbike 2">
+        <img src="https://imgd.aeplcdn.com/600x337/bw/ec/32156/Yamaha-YZF-R1-2018-Headlamp-114141.jpg " alt="Superbike 3">
+        <img src="https://www.cyclenews.com/wp-content/uploads/2021/06/2021-Kawasaki-Ninja-ZX-10R-front.jpg" alt="Superbike 3">
+        <img src="https://cdn.shriramfinance.in/tw-marketplace/model-images/large-image/4c508ff6749321b7.jpg" alt="Superbike 3">
+    </div>
+
+    <!-- Bike List -->
+    <section class="bike-container">
+        <div class="bike-card">
+            <img src="https://www.rushlane.com/wp-content/uploads/2020/11/2021-ducati-panigale-vs-sp-2.jpg" alt="Ducati">
+            <h3>Ducati Panigale V4</h3>
+            <button onclick="showDetails('ducati')">View Details</button>
+        </div>
+
+        <div class="bike-card">
+            <img src="https://www.omegayamaha.com/wp-content/uploads/mlo-assets/New/71138c241b61ec21277bd2b4ae02ad2b-full.jpg" alt="Yamaha R1">
+            <h3>Yamaha YZF-R1</h3>
+            <button onclick="showDetails('yamaha')">View Details</button>
+        </div>
+
+        <div class="bike-card">
+            <img src="https://images.financialexpressdigital.com/2022/09/2023-bmw-s1000rr.jpg" alt="BMW S1000RR">
+            <h3>BMW S1000RR</h3>
+            <button onclick="showDetails('bmw')">View Details</button>
+        </div>
+
+        <div class="bike-card">
+            <img src="https://i.ytimg.com/vi/qcKmkpJzZdQ/hq720.jpg" alt="Kawasaki">
+            <h3>Kawasaki Ninja ZX-10R</h3>
+            <button onclick="showDetails('kawasaki')">View Details</button>
+        </div>
+
+        <div class="bike-card">
+            <img src="https://www.motorbeam.com/wp-content/uploads/2020-Honda-CBR1000RR-R-Fireblade.jpg" alt="Honda CBR1000RR">
+            <h3>Honda CBR1000RR</h3>
+            <button onclick="showDetails('honda')">View Details</button>
+        </div>
+    </section>
+
+    <!-- Details Container -->
+    <section id="details" class="details-container"></section>
+
+    <!-- Booking Section -->
+    <section class="booking">
+        <h2>Book Your Dream Ride</h2>
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <input type="text" id="bike" placeholder="Bike Model">
+        <button onclick="bookBike()">Book Now</button>
+        <p id="confirmation" style="color:lime; font-weight:bold;"></p>
+    </section>
+
+    <footer>
+        &copy; 2025 Super Bikes World | Designed by NARASIMHA SWAMY 🚀
+    </footer>
+
+    <script>
+        // Carousel
+        let index = 0;
+        const images = document.querySelectorAll(".carousel img");
+        setInterval(() => {
+            images[index].classList.remove("active");
+            index = (index + 1) % images.length;
+            images[index].classList.add("active");
+        }, 3000);
+
+        // Bike details
+        const bikes = {
+            ducati: {
+                name: "Ducati Panigale V4",
+                desc: "A masterpiece of Italian engineering with 1103cc Desmosedici Stradale engine producing 214 hp.",
+                wiki: "https://www.ducati.com/in/en/bikes/panigale/panigale-v4",
+                images: [
+                    "https://www.rushlane.com/wp-content/uploads/2020/11/2021-ducati-panigale-vs-sp-2.jpg",
+                    "https://images.timesdrive.in/photo/msid-151053449,thumbsize-559726/151053449.jpg",
+                    "https://www.thrustzone.com/wp-content/uploads/2022/12/Two-Special-Series-Of-Ducati-Panigale-V4-Launched-scaled.jpg"
+                ]
+            },
+            yamaha: {
+                name: "Yamaha YZF-R1",
+                desc: "A racing legend powered by a 998cc crossplane engine delivering 200 hp and MotoGP DNA.",
+                wiki: "https://shop.yamaha-motor-india.com/collections/motorcycle/online-booking?srsltid=AfmBOoofmhkO8FK66inJBa9Yh9dirIoRmCSxVNoXjfHREReOnqJ5ES08",
+                images: [
+                    "https://iamabiker.com/wp-content/uploads/2024/09/2025-Yamaha-YZF-R1.jpg",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2rFEp6uYLkcajbciZOP-VLLaTIYuTdoj8AA&s",
+                    "https://www.eicma.it/wp-content/uploads/2024/10/2025-Yamaha-YZF1000R1_01.jpg"
+                ]
+            },
+            bmw: {
+                name: "BMW S1000RR",
+                desc: "A German superbike icon with 205 hp, ShiftCam technology, and stunning aerodynamics.",
+                wiki: "https://www.bmw-motorrad.in/en/models/sport/s1000rr.html",
+                images: [
+                    "https://media.assettype.com/thequint/2019-06/84006146-0d5d-4fee-b9f5-547ded3e0179/bmw_s1000rr.jpg?auto=format,compress&fmt=webp&format=webp&w=1200&h=900&dpr=1.0",
+                    "https://i.pinimg.com/564x/f9/a6/fb/f9a6fb6be9c190c4291ac4ae4535adcd.jpg",
+                    "https://images.pexels.com/photos/23897250/pexels-photo-23897250/free-photo-of-red-bmw-s1000rr-at-parking-lot.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                ]
+            },
+            kawasaki: {
+                name: "Kawasaki Ninja ZX-10R",
+                desc: "The ultimate track weapon — 998cc inline-four producing 203 hp, designed for superb performance.",
+                wiki: "https://www.kawasaki-india.com/en/motorcycles/ninja/ninja-zx-10r-2025.html",
+                images: [
+                    "https://www.motorbeam.com/wp-content/uploads/2021-Kawasaki-Ninja-ZX-10R-Video-Review-1200x900.jpg",
+                    "https://www.bossrides.in/wp-content/uploads/2023/03/kawasaki-ninja-zx10r-1-min-scaled-2.jpg",
+                    "https://www.kawasaki-india.com/content/dam/products/pim/gallery/nin/Resource_297884_24MY_Ninja_ZX-10R_GN1_ACT.jpg/_jcr_content/renditions/cq5dam.web.1280.1280.png"
+                ]
+            },
+            honda: {
+                name: "Honda CBR1000RR Fireblade",
+                desc: "Precision Japanese engineering meets racing perfection — 999cc inline-four engine and exceptional control.",
+                wiki: "https://www.hondabigwingindore.com/product/cbr-fireblade",
+                images: [
+                    "https://c.ndtvimg.com/2025-09/gv9v0bg_honda-cbr1000rrr-fireblade-sp_625x300_15_September_25.jpg?im=FeatureCrop,algorithm=dnn,width=545,height=307",
+                    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ54jVRxumwCBkY3XAHkW9lh3UJodruvsOocA&s",
+                    "https://motoroctane.com/wp-content/uploads/2017/04/Honda-CBR1000RR-Firebladejpg.jpg"
+                ]
+            }
+        };
+
+        function showDetails(brand) {
+            const bike = bikes[brand];
+            const container = document.getElementById("details");
+
+            container.innerHTML = `
+        <h2>${bike.name}</h2>
+        <p>${bike.desc}</p>
+        <div>
+          ${bike.images.map(img => `<img src="${img}" alt="${bike.name}">`).join('')}
+        </div>
+        <p><a href="${bike.wiki}" target="_blank">BOOK A RIDE</a></p>
+      `;
+
+            container.classList.add("active");
+            container.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function bookBike() {
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const bike = document.getElementById("bike").value;
+            const confirm = document.getElementById("confirmation");
+
+            if (name && email && bike) {
+                confirm.textContent = `✅ Thank you ${name}! Your booking for ${bike} is confirmed.`;
+            } else {
+                confirm.textContent = "⚠️ Please fill in all fields before booking.";
+            }
+        }
+    </script>
+</body>
+
+</html>
